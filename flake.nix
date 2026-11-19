@@ -166,8 +166,8 @@
           cider3 = pkgs.callPackage ./pkgs/Bin/cider3 { };
 
           # Overrides
-          mpv = pkgs.mpv-unwrapped.wrapper {
-            mpv = (pkgs.mpv-unwrapped.override { cddaSupport = true; });
+          mpv = pkgs.mpv.override {
+            mpv-unwrapped = pkgs.mpv-unwrapped.override { cddaSupport = true; };
             scripts = [ pkgs.mpvScripts.mpris ];
           };
           #llama-cpp-cuda = (pkgs.llama-cpp.override { config = { cudaSupport = true; rocmSupport = false; }; });
@@ -181,7 +181,7 @@
 
           # System Fonts override
           JetBrainsMono-nerdfonts = pkgs.nerd-fonts.jetbrains-mono;
-          
+
           #opencode = pkgs-unstable.opencode;
           # Garnix generate cache
           mongodb = pkgs-stable.mongodb;
